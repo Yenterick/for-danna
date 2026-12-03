@@ -1,26 +1,54 @@
+@layer theme, base, components, utils, utilities;
+
 @import "tailwindcss";
+@import "@webtui/css/utils/box.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --insomnia: #05012d;
+  --orbital-kingdom: #1e0685;
+  --minesweeper: #8d13b3;
+  --burgundy: #be0420;
+  --strawberry: #e62662;
+  --pink-purple: #d94ddb;
+  --mist: #b79ada;
+  --red: #f38ba8;
+
+  --background: var(--insomnia);
+  --foreground: #f7e9f8;
+
+  --background0: var(--insomnia);
+  --background1: var(--orbital-kingdom);
+  --background2: var(--minesweeper);
+  --background3: var(--burgundy);
+  --foreground0: #f7e9f8;
+  --foreground1: var(--pink-purple);
+  --foreground2: var(--mist);
+  --box-border-color: var(--red);
+  --font-family: var(--font-jetbrains-mono), "JetBrains Mono", Menlo, Monaco,
+    monospace;
+}
+
+[box-]::before {
+  --box-border-width: 3px;
 }
 
 @theme inline {
+  --color-insomnia: var(--insomnia);
+  --color-orbital: var(--orbital-kingdom);
+  --color-minesweeper: var(--minesweeper);
+  --color-burgundy: var(--burgundy);
+  --color-strawberry: var(--strawberry);
+  --color-pink-purple: var(--pink-purple);
+  --color-red: var(--red);
+  --color-mist: var(--mist);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--insomnia);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family);
+  word-break: normal;
+  overflow-wrap: break-word;
 }
