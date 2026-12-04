@@ -4,51 +4,106 @@
 @import "@webtui/css/utils/box.css";
 
 :root {
-  --insomnia: #05012d;
-  --orbital-kingdom: #1e0685;
-  --minesweeper: #8d13b3;
-  --burgundy: #be0420;
-  --strawberry: #e62662;
-  --pink-purple: #d94ddb;
-  --mist: #b79ada;
+  --rosewater: #f5e0dc;
+  --flamingo: #f2cdcd;
+  --pink: #f5c2e7;
+  --mauve: #cba6f7;
   --red: #f38ba8;
+  --maroon: #eba0ac;
+  --peach: #fab387;
+  --yellow: #f9e2af;
+  --green: #a6e3a1;
+  --lavender: #b4befe;
+  --text: #cdd6f4;
+  --subtext1: #bac2de;
+  --subtext0: #a6adc8;
+  --overlay: #9399b2;
+  --surface2: #585b70;
+  --surface1: #45475a;
+  --surface0: #313244;
+  --base: #1e1e2e;
+  --mantle: #181825;
+  --crust: #11111b;
 
-  --background: var(--insomnia);
-  --foreground: #f7e9f8;
-
-  --background0: var(--insomnia);
-  --background1: var(--orbital-kingdom);
-  --background2: var(--minesweeper);
-  --background3: var(--burgundy);
-  --foreground0: #f7e9f8;
-  --foreground1: var(--pink-purple);
-  --foreground2: var(--mist);
-  --box-border-color: var(--red);
-  --font-family: var(--font-jetbrains-mono), "JetBrains Mono", Menlo, Monaco,
-    monospace;
+  --background0: var(--base);
+  --background1: var(--surface0);
+  --background2: var(--surface1);
+  --background3: var(--surface2);
+  --foreground0: var(--text);
+  --foreground1: var(--subtext1);
+  --foreground2: var(--subtext0);
+  --box-border-color: var(--mauve);
+  --font-family:
+    var(--font-jetbrains-mono), "JetBrains Mono", Menlo, Monaco, monospace;
 }
 
 [box-]::before {
   --box-border-width: 3px;
 }
 
+.box-title {
+  position: relative;
+  top: 3px;
+  z-index: 1;
+  align-self: flex-start;
+  margin-left: 0.5ch;
+  padding: 0 1ch;
+  background-color: var(--base);
+  color: var(--pink);
+  font-size: 1.8ch;
+  font-weight: 700;
+}
+
 @theme inline {
-  --color-insomnia: var(--insomnia);
-  --color-orbital: var(--orbital-kingdom);
-  --color-minesweeper: var(--minesweeper);
-  --color-burgundy: var(--burgundy);
-  --color-strawberry: var(--strawberry);
-  --color-pink-purple: var(--pink-purple);
+  --color-rosewater: var(--rosewater);
+  --color-flamingo: var(--flamingo);
+  --color-pink: var(--pink);
+  --color-mauve: var(--mauve);
   --color-red: var(--red);
-  --color-mist: var(--mist);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-maroon: var(--maroon);
+  --color-peach: var(--peach);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
+  --color-lavender: var(--lavender);
+  --color-text: var(--text);
+  --color-subtext1: var(--subtext1);
+  --color-subtext0: var(--subtext0);
+  --color-overlay: var(--overlay);
+  --color-surface0: var(--surface0);
+  --color-base: var(--base);
+  --color-mantle: var(--mantle);
 }
 
 body {
-  background-color: var(--insomnia);
-  color: var(--foreground);
+  background-color: var(--base);
+  color: var(--text);
   font-family: var(--font-family);
   word-break: normal;
   overflow-wrap: break-word;
+}
+
+@keyframes tui-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.tui-cursor-blink {
+  animation: tui-blink 1.05s steps(1) infinite;
+}
+
+.letter-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mauve) transparent;
+}
+
+::selection {
+  background: var(--mauve);
+  color: var(--base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tui-cursor-blink {
+    animation: none;
+  }
 }
