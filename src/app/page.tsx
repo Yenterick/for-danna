@@ -19,7 +19,7 @@ export default function Home() {
         <aside
           box-="square"
           shear-="top"
-          className="flex h-[85dvh] min-h-0 flex-col lg:h-full"
+          className="flex aspect-[4/5] max-h-[85dvh] min-h-0 flex-col lg:aspect-auto lg:h-full lg:max-h-none"
         >
           <span className="box-title"># Ramo</span>
           <div className="min-h-0 flex-1">
